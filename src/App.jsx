@@ -1,56 +1,34 @@
-import { useState } from "react";
-import { Route, Routes } from "react-router-dom";
-
-import "./App.css";
-
-import PublicLayout from './layouts/PublicLayout';
-import PrivateLayout from './layouts/PrivateLayout';
-import ProtectedRoute from './components/Protectedroute';
-
-import Home from "./pages/Home"
-import Login from "./pages/auth/Login"
-import Signup from "./pages/auth/Signup"
-import Recipes from "./pages/Recipes"
-import Collections from "./pages/Collections"
-import Search from "./pages/Search"
-import ViewSearchRecipe from "./pages/ViewSearchRecipe"
-import AddRecipe from "./pages/AddRecipe"
-import ViewRecipe from "./pages/ViewRecipe"
-import EditRecipe from "./pages/EditRecipe"
-import ViewCollection from "./pages/ViewCollection"
+import { useState } from 'react'
+import reactLogo from './assets/react.svg'
+import './App.css'
 
 function App() {
+  const [count, setCount] = useState(0)
 
   return (
-    <div>
-        <Routes>
-          
-          <Route element={<PublicLayout />}>
-            <Route path="/login" element={<Login />} />
-            <Route path="/signup" element={<Signup />} />
-          </Route>
-
-
-          <Route
-            element={
-              <ProtectedRoute>
-                <PrivateLayout />
-              </ProtectedRoute>
-            }
-          >
-            <Route path="/" element={<Home />} />
-            <Route path="/recipes" element={<Recipes />} />
-            <Route path="/addrecipe" element={<AddRecipe />} />
-            <Route path="/recipe/:recipeID" element={<ViewRecipe />} />
-            <Route path="/recipe/edit/:recipeID" element={<EditRecipe />} />
-            <Route path="/collections" element={<Collections />} />
-            <Route path="/collection/:collectionID" element={<ViewCollection />} />
-            <Route path="/search" element={<Search />} />
-            <Route path="/search/:recipeID" element={<ViewSearchRecipe />} />
-          </Route>
-        </Routes>
+    <div className="App">
+      <div>
+        <a href="https://vitejs.dev" target="_blank">
+          <img src="/vite.svg" className="logo" alt="Vite logo" />
+        </a>
+        <a href="https://reactjs.org" target="_blank">
+          <img src={reactLogo} className="logo react" alt="React logo" />
+        </a>
+      </div>
+      <h1>Vite + React</h1>
+      <div className="card">
+        <button onClick={() => setCount((count) => count + 1)}>
+          count is {count}
+        </button>
+        <p>
+          Edit <code>src/App.jsx</code> and save to test HMR
+        </p>
+      </div>
+      <p className="read-the-docs">
+        Click on the Vite and React logos to learn more
+      </p>
     </div>
-  );
+  )
 }
 
-export default App;
+export default App
